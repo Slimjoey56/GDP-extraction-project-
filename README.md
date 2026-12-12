@@ -1,53 +1,28 @@
-# GDP Data Extraction and Transformation
+# Top 10 Economies: GDP Data Extraction
 
-A Python notebook project focused on extracting and preparing economic data for analysis. The workflow examines GDP figures for major world economies and produces a structured CSV output.
+**An extract-and-transform exercise that pulls the world GDP table from an archived Wikipedia page, converts the values from millions to billions of US dollars and exports the 10 largest economies to CSV.**
 
-## Project Objective
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) ![pandas](https://img.shields.io/badge/pandas-150458?logo=pandas&logoColor=white) ![NumPy](https://img.shields.io/badge/NumPy-013243?logo=numpy&logoColor=white) ![IBM Data Science](https://img.shields.io/badge/IBM-Data%20Science%20Certificate-052FAD?logo=ibm&logoColor=white)
 
-Public economic data often needs cleaning before it can be compared or reused. This project practises collecting tabular GDP information, converting numeric values into a consistent format, and exporting the result.
+## Scenario
 
-## Workflow
+As a junior data engineer for a company planning international expansion, produce a list of the 10 largest economies ranked by GDP in billions of US dollars, rounded to two decimal places, as reported by the IMF.
 
-1. Retrieve tabular economic data.
-2. Extract the relevant country and GDP fields.
-3. Clean and transform numeric values.
-4. Express GDP values in billions of US dollars.
-5. Round values for presentation.
-6. Export a reusable dataset.
+## Steps
 
-## Tools
+1. Read every HTML table from a **fixed archive.org snapshot** of Wikipedia's *List of countries by GDP (nominal)* with `pandas.read_html`, so the result can be reproduced.
+2. Keep the country and IMF GDP columns for the top 10 rows and rename the headers.
+3. Convert the GDP values to integers, divide by 1,000 (millions to billions) and round with `numpy.round`.
+4. Export to `Largest_economies.csv`.
 
-- Python
-- Pandas
-- NumPy
-- Jupyter Notebook
-
-## Repository Contents
-
-```text
-.
-├── Data_Extraction.ipynb
-├── Largest_economies.csv
-├── sample.ipynb
-├── requirements.txt
-└── README.md
-```
-
-## Getting Started
-
-Open `Data_Extraction.ipynb` in Jupyter Notebook or JupyterLab and execute the cells in order. Install any libraries imported by the notebook in your Python environment.
+## Run it
 
 ```bash
-jupyter notebook
+pip install -r requirements.txt
+jupyter notebook Data_Extraction.ipynb
 ```
-
-The `requirements.txt` file is currently empty, so it does not provide a complete reproducible dependency specification.
-
-## Output
-
-`Largest_economies.csv` contains the exported dataset. Refer to the notebook and source data for the precise observation period and definitions.
 
 ## Author
 
-Jehosaphat Brobbey Impiani  
-[GitHub](https://github.com/Slimjoey56)
+**Jehosaphat Brobbey Impiani**
+[GitHub](https://github.com/Slimjoey56) · [LinkedIn](https://www.linkedin.com/in/jehosaphat-brobbey-impiani-9797b8252/)
